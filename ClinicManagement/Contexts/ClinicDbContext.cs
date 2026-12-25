@@ -1,4 +1,5 @@
 ﻿using ClinicManagement.Entities;
+using ClinicManagement.Entities.Patients;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
@@ -12,6 +13,8 @@ namespace ClinicManagement.Contexts
         }
 
         public DbSet<Clinic> Clinics => Set<Clinic>();
+        public DbSet<Doctor> Doctors => Set<Doctor>();
+        public DbSet<Patient> Patients => Set<Patient>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -19,10 +22,5 @@ namespace ClinicManagement.Contexts
 
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
-
-
-        #region DbSets
-        public DbSet<Clinic> Clinic{ get; set; }
-        #endregion
     }
 }

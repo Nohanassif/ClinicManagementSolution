@@ -1,5 +1,6 @@
 
 using ClinicManagement.Contexts;
+using ClinicManagement.Middleware;
 using ClinicManagement.Profiles;
 using ClinicManagement.Repositories.Classes;
 using ClinicManagement.Repositories.Interfaces;
@@ -37,8 +38,14 @@ namespace ClinicManagement
 
             builder.Services.AddScoped<IClinicService, ClinicService>();
 
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
+
+            builder.Services.AddProblemDetails();
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
             var app = builder.Build();
 
+            app.UseExceptionHandler();
 
             await app.MigrateAndSeedAsync();
 
